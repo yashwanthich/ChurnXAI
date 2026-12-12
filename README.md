@@ -127,9 +127,7 @@ node server.js
 
 ### 5. Open the dashboard
 
-```text
-http://localhost:8000/
-```
+[http://localhost:8000/retention-flow.html] (http://localhost:8000/retention-flow.html)
 
 The Flask API is expected on port 8001, while the Node application serves the frontend and proxies API requests.
 
