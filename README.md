@@ -161,10 +161,15 @@ Experimental results are separate from the currently deployed production model. 
 - Further model evaluation and explainability improvements.
 - Production deployment with appropriate security controls.
 
-## Author
-M.Rajesh(24NG5A6105)
-CH.Yashwanthi Naga Sai(23NG1A6114)
-M.Yasaswi(23NG1A6136)
-K.Harshitha(23ng1a6128)
-B.Tech – Artificial Intelligence and Machine Learning
+#### Authors
+
+M. Rajesh (24NG5A6105)
+
+CH. Yashwanthi Naga Sai (23NG1A6114)
+
+M. Yasaswi (23NG1A6136)
+
+K. Harshitha (23NG1A6128)
+
+**B.Tech – Artificial Intelligence and Machine Learning**
 
