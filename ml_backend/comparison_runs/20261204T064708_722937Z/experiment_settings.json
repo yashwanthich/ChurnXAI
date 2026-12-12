@@ -1,0 +1,10 @@
+{
+  "folds": 10,
+  "epochs": 30,
+  "filters": 128,
+  "kernel": 5,
+  "balance": "class_weight",
+  "prediction_threshold": 0.5,
+  "scope": "ChurnNet-inspired architecture, NOT an exact author-code reproduction. No guaranteed accuracy.",
+  "test_caveat": "Uses the same split previously inspected in the project; development comparison, not fresh independent confirmation."
+}

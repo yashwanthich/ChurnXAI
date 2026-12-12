@@ -1,0 +1,76 @@
+{
+  "metrics": {
+    "accuracy": 0.7530163236337828,
+    "precision": 0.5242537313432836,
+    "recall": 0.7513368983957219,
+    "f1": 0.6175824175824176,
+    "roc_auc": 0.8391046009971841,
+    "mcc": 0.4592757458733325
+  },
+  "confusion_matrix": [
+    [
+      780,
+      255
+    ],
+    [
+      93,
+      281
+    ]
+  ],
+  "split": {
+    "train": 4577,
+    "validation": 1057,
+    "test": 1409
+  },
+  "prediction_threshold": 0.5,
+  "dataset_rows": 7043,
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "model_kind": "dnn",
+  "model_parameters": 16257,
+  "evaluation": "Same stratified held-out test customers for both pipelines. Preprocessing/resampling fitted only on training partitions.",
+  "cv_summary": {
+    "accuracy": {
+      "mean": 0.7559486917853948,
+      "std": 0.017688580163102145
+    },
+    "precision": {
+      "mean": 0.5293410840446642,
+      "std": 0.02621147033609724
+    },
+    "recall": {
+      "mean": 0.7632572706935123,
+      "std": 0.042656314275410494
+    },
+    "f1": {
+      "mean": 0.6241111617888053,
+      "std": 0.01806290190745636
+    },
+    "roc_auc": {
+      "mean": 0.8404761908817958,
+      "std": 0.013412826377334559
+    },
+    "mcc": {
+      "mean": 0.4700967223278477,
+      "std": 0.027852942563308555
+    }
+  },
+  "settings": {
+    "folds": 10,
+    "epochs": 30,
+    "filters": 128,
+    "kernel": 5,
+    "balance": "class_weight",
+    "prediction_threshold": 0.5,
+    "scope": "ChurnNet-inspired architecture, NOT an exact author-code reproduction. No guaranteed accuracy.",
+    "test_caveat": "Uses the same split previously inspected in the project; development comparison, not fresh independent confirmation."
+  },
+  "epochs_run": 9,
+  "validation_metrics": {
+    "accuracy": 0.7701040681173131,
+    "precision": 0.5470737913486005,
+    "recall": 0.7678571428571429,
+    "f1": 0.6389301634472511,
+    "roc_auc": 0.849866703438132,
+    "mcc": 0.49194137644429875
+  }
+}

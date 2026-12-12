@@ -1,0 +1,14 @@
+{
+  "model": "ChurnNet-inspired",
+  "explainer": "SHAP GradientExplainer",
+  "shap_version": "0.54.1",
+  "sample_count": 200,
+  "sampling": "Stratified sample from the held-out test set",
+  "background_samples": 30,
+  "original_features": 19,
+  "encoded_features": 45,
+  "grouping": "Sum signed encoded SHAP contributions by original feature",
+  "global_importance": "Mean absolute grouped SHAP values",
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "model_prediction_check": "Passed"
+}

@@ -1,0 +1,76 @@
+{
+  "metrics": {
+    "accuracy": 0.6905606813342796,
+    "precision": 0.4559659090909091,
+    "recall": 0.8582887700534759,
+    "f1": 0.5955473098330241,
+    "roc_auc": 0.8362293006794286,
+    "mcc": 0.4311802448796846
+  },
+  "confusion_matrix": [
+    [
+      652,
+      383
+    ],
+    [
+      53,
+      321
+    ]
+  ],
+  "split": {
+    "train": 4577,
+    "validation": 1057,
+    "test": 1409
+  },
+  "prediction_threshold": 0.5,
+  "dataset_rows": 7043,
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "model_kind": "churnnet_inspired",
+  "model_parameters": 1152943,
+  "evaluation": "Same stratified held-out test customers for both pipelines. Preprocessing/resampling fitted only on training partitions.",
+  "cv_summary": {
+    "accuracy": {
+      "mean": 0.7023389768590251,
+      "std": 0.028022302801915318
+    },
+    "precision": {
+      "mean": 0.46899405752220097,
+      "std": 0.027210445633946628
+    },
+    "recall": {
+      "mean": 0.8622684563758389,
+      "std": 0.035222706522096255
+    },
+    "f1": {
+      "mean": 0.6065543298139211,
+      "std": 0.018100898811125095
+    },
+    "roc_auc": {
+      "mean": 0.8389469067966049,
+      "std": 0.01482744434927096
+    },
+    "mcc": {
+      "mean": 0.44924209453267216,
+      "std": 0.026171493468599722
+    }
+  },
+  "settings": {
+    "folds": 10,
+    "epochs": 30,
+    "filters": 128,
+    "kernel": 5,
+    "balance": "smoteenn",
+    "prediction_threshold": 0.5,
+    "scope": "ChurnNet-inspired architecture, NOT an exact author-code reproduction. No guaranteed accuracy.",
+    "test_caveat": "Uses the same split previously inspected in the project; development comparison, not fresh independent confirmation."
+  },
+  "epochs_run": 10,
+  "validation_metrics": {
+    "accuracy": 0.7284768211920529,
+    "precision": 0.49290060851926976,
+    "recall": 0.8678571428571429,
+    "f1": 0.628719275549806,
+    "roc_auc": 0.8484739841882699,
+    "mcc": 0.4830633785915258
+  }
+}

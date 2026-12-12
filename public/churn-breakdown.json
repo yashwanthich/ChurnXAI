@@ -1,0 +1,137 @@
+{
+  "source": "ml_backend/data/exl.csv",
+  "dataset": "IBM Telco Customer Churn",
+  "customers": 7043,
+  "churned_customers": 1869,
+  "measure": "Within-group churn rate = customers with Churn=Yes / all customers in that group",
+  "tenure_bins": "0–12, 13–24, 25–48, 49–72 months; non-overlapping inclusive ranges by upper bound",
+  "interpretation": "Descriptive dataset segment rates; not SHAP feature attributions and not causal effects.",
+  "charts": [
+    {
+      "id": "Contract",
+      "title": "Churn by Contract Type",
+      "color": "#fa5a67",
+      "groups": [
+        {
+          "label": "Month-to-month",
+          "display": "Month-to-\nmonth",
+          "customers": 3875,
+          "churned": 1655,
+          "rate": 0.4270967741935484
+        },
+        {
+          "label": "One year",
+          "display": "One year",
+          "customers": 1473,
+          "churned": 166,
+          "rate": 0.11269517990495587
+        },
+        {
+          "label": "Two year",
+          "display": "Two year",
+          "customers": 1695,
+          "churned": 48,
+          "rate": 0.02831858407079646
+        }
+      ]
+    },
+    {
+      "id": "PaymentMethod",
+      "title": "Churn by Payment Method",
+      "color": "#ffa64d",
+      "groups": [
+        {
+          "label": "Electronic check",
+          "display": "Electronic\ncheck",
+          "customers": 2365,
+          "churned": 1071,
+          "rate": 0.4528541226215645
+        },
+        {
+          "label": "Credit card (automatic)",
+          "display": "Credit\ncard",
+          "customers": 1522,
+          "churned": 232,
+          "rate": 0.15243101182654403
+        },
+        {
+          "label": "Bank transfer (automatic)",
+          "display": "Bank\ntransfer",
+          "customers": 1544,
+          "churned": 258,
+          "rate": 0.16709844559585493
+        },
+        {
+          "label": "Mailed check",
+          "display": "Mailed\ncheck",
+          "customers": 1612,
+          "churned": 308,
+          "rate": 0.19106699751861042
+        }
+      ]
+    },
+    {
+      "id": "InternetService",
+      "title": "Churn by Internet Service",
+      "color": "#5868ee",
+      "groups": [
+        {
+          "label": "DSL",
+          "display": "DSL",
+          "customers": 2421,
+          "churned": 459,
+          "rate": 0.1895910780669145
+        },
+        {
+          "label": "Fiber optic",
+          "display": "Fiber optic",
+          "customers": 3096,
+          "churned": 1297,
+          "rate": 0.4189276485788114
+        },
+        {
+          "label": "No",
+          "display": "No internet",
+          "customers": 1526,
+          "churned": 113,
+          "rate": 0.07404980340760157
+        }
+      ]
+    },
+    {
+      "id": "Tenure group",
+      "title": "Churn by Tenure Group",
+      "color": "#40c95a",
+      "groups": [
+        {
+          "label": "0–12 months",
+          "display": "0–12",
+          "customers": 2186,
+          "churned": 1037,
+          "rate": 0.47438243366880145
+        },
+        {
+          "label": "13–24 months",
+          "display": "13–24",
+          "customers": 1024,
+          "churned": 294,
+          "rate": 0.287109375
+        },
+        {
+          "label": "25–48 months",
+          "display": "25–48",
+          "customers": 1594,
+          "churned": 325,
+          "rate": 0.2038895859473024
+        },
+        {
+          "label": "49–72 months",
+          "display": "49–72",
+          "customers": 2239,
+          "churned": 213,
+          "rate": 0.09513175524787852
+        }
+      ]
+    }
+  ]
+}

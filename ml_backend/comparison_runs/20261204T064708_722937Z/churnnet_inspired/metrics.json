@@ -1,0 +1,76 @@
+{
+  "metrics": {
+    "accuracy": 0.752306600425834,
+    "precision": 0.5229357798165137,
+    "recall": 0.7620320855614974,
+    "f1": 0.6202393906420022,
+    "roc_auc": 0.8404789583817717,
+    "mcc": 0.4631508333901503
+  },
+  "confusion_matrix": [
+    [
+      775,
+      260
+    ],
+    [
+      89,
+      285
+    ]
+  ],
+  "split": {
+    "train": 4577,
+    "validation": 1057,
+    "test": 1409
+  },
+  "prediction_threshold": 0.5,
+  "dataset_rows": 7043,
+  "dataset_sha256": "88be4b93fbe0cc83421af1c503794c97c342eca914c1576db7c276e61d61358a",
+  "model_kind": "churnnet_inspired",
+  "model_parameters": 1152943,
+  "evaluation": "Same stratified held-out test customers for both pipelines. Preprocessing/resampling fitted only on training partitions.",
+  "cv_summary": {
+    "accuracy": {
+      "mean": 0.7655382764571759,
+      "std": 0.02410703652512558
+    },
+    "precision": {
+      "mean": 0.5500822636927685,
+      "std": 0.04431845430333922
+    },
+    "recall": {
+      "mean": 0.7319015659955257,
+      "std": 0.10443971109353639
+    },
+    "f1": {
+      "mean": 0.6216755037241578,
+      "std": 0.034909936216196306
+    },
+    "roc_auc": {
+      "mean": 0.8409177141819839,
+      "std": 0.011971760465593569
+    },
+    "mcc": {
+      "mean": 0.47385450146311553,
+      "std": 0.04048362271266488
+    }
+  },
+  "settings": {
+    "folds": 10,
+    "epochs": 30,
+    "filters": 128,
+    "kernel": 5,
+    "balance": "class_weight",
+    "prediction_threshold": 0.5,
+    "scope": "ChurnNet-inspired architecture, NOT an exact author-code reproduction. No guaranteed accuracy.",
+    "test_caveat": "Uses the same split previously inspected in the project; development comparison, not fresh independent confirmation."
+  },
+  "epochs_run": 19,
+  "validation_metrics": {
+    "accuracy": 0.760643330179754,
+    "precision": 0.5333333333333333,
+    "recall": 0.7714285714285715,
+    "f1": 0.6306569343065693,
+    "roc_auc": 0.8473386651958081,
+    "mcc": 0.4794292743630001
+  }
+}

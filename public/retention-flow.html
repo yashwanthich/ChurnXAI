@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ChurnNet XAI Console</title><style>:root{--nav:#111b38;--nav2:#202b4d;--ink:#11182c;--muted:#7484a5;--line:#e3e9f2;--bg:#f4f7fb;--card:#fff;--purple:#5235ff;--cyan:#05bde8;--red:#fa385c;--green:#08bd82;--hero:#182749;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:254px;background:var(--nav);color:#dce4f5;padding:24px 20px;display:flex;flex-direction:column;z-index:10}.brand{display:flex;gap:12px;align-items:center;margin:0 8px 42px}.logo{width:40px;height:40px;border-radius:14px;background:#6255ff;display:grid;place-items:center;font-size:24px;box-shadow:0 10px 22px #5648ff55}.brand strong{display:block;color:#fff;font-size:15px}.brand small{font-size:10px;letter-spacing:1.4px}.label{margin:0 8px 12px;color:#8290b0;font-size:10px;font-weight:800;letter-spacing:1.7px}.nav{display:grid;gap:8px}.nav button{height:46px;border:0;border-radius:14px;background:transparent;color:#bdc8df;text-align:left;padding:0 14px;font:inherit;cursor:pointer;display:flex;align-items:center;gap:12px}.nav button.active,.nav button:hover{background:#303b5b;color:#fff}.nav .ico{width:18px;text-align:center}.statusbox{margin-top:auto;border:1px solid #3b4767;background:#202b4a;border-radius:16px;padding:17px}.statusbox h4{font-size:10px;letter-spacing:1.5px;margin:0 0 14px}.statusbox strong{color:#fff}.statusbox p{color:#8f9cba;line-height:1.55;font-size:12px}.ready{color:#32e3ac;font-size:12px}.main{margin-left:254px}.topbar{height:72px;background:#f8faff;border-bottom:1px solid var(--line);padding:0 28px 0 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}.eyebrow{font-size:11px;letter-spacing:1.8px;color:#8394b5;font-weight:800}.topbar h1{font-size:17px;margin:3px 0 0}.topactions{display:flex;gap:10px;align-items:center}.pill,.btn{border:1px solid #dbe3ef;background:white;border-radius:12px;padding:10px 16px;font-weight:750;color:#20283c;cursor:pointer}.pill{border-color:#99edcf;background:#effdf8;color:#087d5e;border-radius:999px;font-size:12px}.content{max-width:1000px;margin:auto;padding:28px 24px 44px}.hero{background:linear-gradient(125deg,#1a294d,#172649 64%,#2d396f);border-radius:28px;color:white;padding:32px 36px;display:grid;grid-template-columns:1fr 260px;gap:34px;box-shadow:0 10px 22px #14234420}.tag{display:inline-flex;border:1px solid #506184;background:#ffffff0d;border-radius:999px;padding:8px 14px;font-size:11px}.hero h2{font-size:34px;line-height:1.2;letter-spacing:-1.2px;max-width:650px;margin:24px 0 16px}.hero p{color:#b7c3da;line-height:1.7;margin:0 0 28px;max-width:650px}.heroActions{display:flex;gap:10px}.hero .btn.primary{border-color:#fff}.hero .btn.secondary{background:#ffffff09;color:#fff;border-color:#607093}.model{align-self:center;background:#ffffff10;border:1px solid #ffffff20;border-radius:17px;padding:20px}.modelHead{display:flex;justify-content:space-between;color:#b7c3da;font-size:11px}.online{background:#00bd8b33;color:#45e9bc;border-radius:999px;padding:5px 10px;font-weight:800;font-size:9px}.model h3{margin:22px 0 8px}.model small{color:#aab7d0}.modelnums{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}.modelnums b{font-size:24px}.modelnums span{display:block;color:#8fa0bf;font-size:9px;margin-top:3px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}.kpi{background:white;border:1px solid #edf0f6;border-radius:17px;padding:20px;min-height:134px;box-shadow:0 3px 10px #16204008}.kpiTop{display:flex;justify-content:space-between;color:#647597;font-size:11px;font-weight:750}.kicon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px}.red{background:#fff0f3;color:var(--red)}.green{background:#eafbf5;color:var(--green)}.violet{background:#eef0ff;color:#5c55ff}.blue{background:#e9fbfd;color:#08a9cb}.kpi b{font-size:24px;display:block;margin:4px 0}.kpi small{color:#8da0c3}.workspace{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,.9fr);gap:22px}.panel{background:#fff;border:1px solid #e8edf5;border-radius:24px;box-shadow:0 2px 8px #15204008}.panelHead{padding:26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelHead h3{margin:0 0 8px}.panelHead p{margin:0;color:#7183a4;font-size:12px}.badge{font-size:9px;color:#4d3aff;background:#f0f1ff;border-radius:999px;padding:7px 12px;font-weight:850}.formBody{padding:24px}.section{margin-bottom:28px}.sectionTitle{font-weight:800;margin-bottom:16px}.num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eff0ff;color:#5140ff;font-size:11px;margin-right:8px}.num.cyan{background:#e9fbfe;color:#00a9c8}.num.orange{background:#fff6df;color:#ff9400}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px}.field label{display:block;font-size:10px;letter-spacing:1.2px;color:#627391;font-weight:800;margin:0 0 7px;min-height:12px}.field input,.field select{width:100%;height:42px;border:1px solid #dce4f0;border-radius:13px;padding:0 12px;background:white;color:#263147;outline:none}.field input:focus,.field select:focus{border-color:#5a49ff;box-shadow:0 0 0 3px #5a49ff18}.toggleField{border:1px solid #dce4f0;border-radius:13px;padding:12px;min-height:72px}.toggleRow{display:flex;justify-content:space-between;align-items:center}.switch{width:34px;height:20px;border:0;border-radius:999px;background:#e0e6f0;position:relative;cursor:pointer}.switch:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:white;left:2px;top:2px;box-shadow:0 1px 4px #0003;transition:.18s}.switch.on{background:#553bff}.switch.on:after{left:16px}.formFoot{border-top:1px solid var(--line);padding-top:20px;color:#8394b4;font-size:11px}.predict{margin-top:15px;background:#5336ff;color:white;border:0;border-radius:13px;padding:12px 18px;font-weight:800;box-shadow:0 9px 18px #5435ff35;cursor:pointer}.result{padding:26px}.resultTitle{display:flex;justify-content:space-between}.resultTitle small{letter-spacing:1.6px;color:#8da0bf;font-weight:800}.risk{font-size:9px;background:#fff0f3;color:#fb1f4b;border-radius:999px;padding:7px 12px;font-weight:850}.donut{width:190px;height:190px;border-radius:50%;margin:52px auto 24px;background:conic-gradient(#edf1f7 0 100%,#edf1f7 100%);display:grid;place-items:center}.donut:after{content:"";width:140px;height:140px;background:white;border-radius:50%;position:absolute}.donutText{position:relative;z-index:1;text-align:center}.donutText b{font-size:34px}.donutText small{display:block;font-size:10px;color:#8ba0c1;letter-spacing:1px;font-weight:800}.alert{border:1px solid #ffb9c5;background:#fff3f5;border-radius:16px;padding:17px;display:flex;gap:13px}.alert b{color:#f51f4f}.alert p{color:#53627e;font-size:11px;margin:7px 0 0;line-height:1.55}.drivers h4{margin:26px 0 18px}.driver{margin-bottom:18px}.driverHead{display:flex;justify-content:space-between;font-size:11px;font-weight:800}.driverHead b{color:#f31c4b}.bar{height:6px;background:#eff2f7;border-radius:999px;margin:7px 0}.bar i{display:block;height:100%;background:#ff667e;border-radius:inherit}.driver small{color:#8ea0c1;font-size:9.5px;line-height:1.55}.note{background:#f7f9fc;border-radius:14px;padding:15px;color:#7184a6;font-size:10px;line-height:1.6}.explain{margin-top:22px;padding:26px;display:flex;gap:18px;align-items:center}.explainIcon{width:36px;height:36px;border-radius:12px;background:#eff1ff;color:#523aff;display:grid;place-items:center;font-size:20px}.explain h4{margin:0 0 7px}.explain p{margin:0;color:#7184a6;font-size:11px;line-height:1.6}.explain a{margin-left:auto;color:#5438ff;font-weight:800;text-decoration:none;font-size:11px;white-space:nowrap}.footer{border-top:1px solid #dce4ef;margin-top:30px;padding-top:22px;display:flex;justify-content:space-between;color:#91a2bf;font-size:10px}.mobileMenu{display:none}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.mobileMenu{display:block}.hero{grid-template-columns:1fr}.model{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 18px}.hero h2{font-size:29px}}
+@media(max-width:540px){.content{padding:16px}.topbar .eyebrow{display:none}.topbar h1{font-size:15px}.pill{display:none}.hero{padding:25px 21px;border-radius:20px}.hero h2{font-size:27px}.heroActions{flex-direction:column}.kpis{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.panelHead{padding:20px}.formBody,.result{padding:20px}.donut{margin-top:32px}.explain{align-items:flex-start}.explain a{display:none}.footer{display:block}.footer span{display:block;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.roleBadge{border-radius:999px;background:#eeefff;color:#4e3aff;padding:9px 12px;font-size:10px;font-weight:900;letter-spacing:.8px}.logout{color:#e42c50}.customerMode .managerOnly{display:none!important}.customerMode .kpis{grid-template-columns:repeat(3,1fr)}
+.loginPage{min-height:100vh;background:linear-gradient(90deg,#111b38 0 50%,#f4f7fb 50%);display:grid;place-items:center;padding:28px}.loginShell{width:min(1060px,100%);display:grid;grid-template-columns:1fr .8fr;gap:96px;align-items:center}.loginBrand{color:white;padding:40px;max-width:520px}.loginLogo{width:54px;height:54px;border-radius:17px;background:#6255ff;display:grid;place-items:center;font-size:28px;box-shadow:0 14px 30px #6355ff55;margin-bottom:38px}.loginBrand .eyebrow{color:#91a3c8}.loginBrand h1{font-size:42px;line-height:1.12;letter-spacing:-1.5px;margin:16px 0}.loginBrand p{color:#afbdd7;font-size:15px;line-height:1.75;max-width:560px}.accessList{display:flex;gap:18px;flex-wrap:wrap;color:#cad4e8;font-size:12px;margin-top:30px}.loginCard{background:white;border:1px solid #e4e9f2;border-radius:24px;padding:36px;box-shadow:0 22px 60px #101a3420}.loginCard h2{font-size:29px;margin:10px 0 7px}.loginCard>div>p{color:#7786a5;margin:0 0 28px}.loginCard form{display:grid;gap:18px}.loginCard .field input{height:48px}.loginButton{height:48px;border:0;border-radius:13px;background:#5336ff;color:white;font-weight:850;cursor:pointer;box-shadow:0 10px 22px #5336ff35}.loginError{color:#e22d4e;min-height:18px;font-size:12px}.demoAccounts{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}.demoAccounts>strong{font-size:11px;color:#647597;letter-spacing:1px}.demoAccounts button{display:flex;align-items:flex-start;flex-direction:column;width:100%;border:1px solid #e0e6f0;border-radius:12px;background:#f8faff;padding:11px 13px;margin-top:10px;cursor:pointer;text-align:left}.demoAccounts button:hover{border-color:#6a57ff}.demoAccounts span{font-weight:800}.demoAccounts small{color:#7c8dab;margin-top:3px}
+@media(max-width:900px){.customerMode .kpis{grid-template-columns:repeat(2,1fr)}.loginPage{background:#111b38;padding:20px}.loginShell{grid-template-columns:1fr;gap:18px}.loginBrand{padding:20px}.loginBrand h1{font-size:32px}.loginBrand p,.accessList{display:none}.loginLogo{margin-bottom:18px}.loginCard{padding:26px}.roleBadge{display:none}.logout{padding:10px}}
+@media(max-width:540px){.customerMode .kpis{grid-template-columns:1fr}.topactions{gap:6px}.topactions .btn{padding:9px 10px}.loginBrand{padding:8px}.loginCard{border-radius:19px}}
+
+[hidden]{display:none!important}
+#dashboardView{min-height:100vh}
+
+.compactHero{padding-top:28px;padding-bottom:28px}.compactHero h2{font-size:30px;margin-top:18px}.batchHeader{display:flex;justify-content:space-between;align-items:end;margin:24px 0 14px}.batchHeader h3{margin:5px 0}.batchHeader p{margin:0;color:#7585a4;font-size:12px}.batchGrid{display:grid;grid-template-columns:280px 1fr;gap:18px}.uploadPanel,.queuePanel{padding:20px}.dropZone{min-height:235px;border:1.5px dashed #aaadff;background:#f8f8ff;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}.dropZone:hover{border-color:#5336ff;background:#f2f1ff}.dropZone small{color:#7c8dab;margin-top:6px}.uploadIcon{width:42px;height:42px;border-radius:14px;background:white;display:grid;place-items:center;color:#5336ff;font-size:22px;margin-bottom:14px;box-shadow:0 4px 12px #2c34711a}.checks{list-style:none;padding:14px 4px 0;margin:0;color:#4c9b76;font-size:11px;line-height:2}.queueTitle{display:flex;justify-content:space-between;align-items:start}.queueTitle h4{margin:0 0 4px}.queueTitle small{color:#8494b1}.emptyQueue{min-height:285px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#667795;text-align:center}.emptyQueue span{font-size:11px;max-width:320px;margin-top:7px;line-height:1.6}.tableWrap{overflow:auto;margin-top:20px}.tableWrap table{width:100%;border-collapse:collapse}.tableWrap th,.tableWrap td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px}.tableWrap th{color:#7182a3;font-size:10px;letter-spacing:.7px}.riskTag{display:inline-block;padding:5px 8px;border-radius:999px;background:#fff0f3;color:#f32750;font-size:9px;font-weight:850}.modelGrid{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;margin-top:22px}.notesBody{padding:22px}.architecture{background:#f7f9fc;border-radius:14px;padding:18px}.architecture b{display:block;margin:9px 0;line-height:1.55}.architecture p,.noteCards p{color:#7485a5;font-size:11px;line-height:1.6}.noteCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.noteCards>div{border:1px solid var(--line);border-radius:13px;padding:15px}.checklist{background:#19284e;color:white;padding:26px}.checklist .eyebrow{color:#20dbdb}.checklist p{color:#d7e1f5;border-bottom:1px solid #ffffff12;padding-bottom:12px}.checklist .note{background:#ffffff0d;color:#b8c5df;margin-top:26px}.nav button{width:100%}
+@media(max-width:900px){.batchGrid,.modelGrid{grid-template-columns:1fr}.batchHeader{align-items:flex-start;gap:14px}.compactHero .model{display:block}.noteCards{grid-template-columns:1fr}}
+@media(max-width:540px){.batchHeader{flex-direction:column}.batchHeader .btn{width:100%}.compactHero .model{display:none}}
+
+.dataIntro{margin:24px 0}.sourceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.sourceCard{padding:19px}.sourceCard .sourceIcon{width:38px;height:38px;border-radius:12px;background:#eef0ff;color:#5336ff;display:grid;place-items:center;font-size:18px;margin-bottom:14px}.sourceCard h4{margin:0 0 7px}.sourceCard p{margin:0;color:#7384a4;font-size:11px;line-height:1.6}.flowPanel{padding:24px;margin-top:18px}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;align-items:center;margin-top:20px}.flowStep{position:relative;border:1px solid var(--line);background:#f8faff;border-radius:15px;padding:18px;min-height:122px}.flowStep:not(:last-child):after{content:'→';position:absolute;right:-19px;top:48px;color:#5c49ff;font-size:20px;font-weight:900}.flowStep b{display:block;margin:10px 0 6px}.flowStep small{color:#7d8dab;line-height:1.5}.accessGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.accessCard{padding:24px}.accessCard h3{margin-top:0}.accessCard ul{margin:16px 0 0;padding:0;list-style:none}.accessCard li{padding:10px 0;border-bottom:1px solid var(--line);color:#586986}.accessCard li:before{content:'✓';color:#08a878;font-weight:900;margin-right:9px}.privacy{padding:22px;margin-top:18px;background:#17264a;color:white}.privacy p{color:#bdc9df;line-height:1.65}.privacy code{background:#ffffff12;padding:3px 7px;border-radius:6px;color:#58e5c1}
+@media(max-width:900px){.sourceGrid{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr 1fr}.flowStep:after{display:none}.accessGrid{grid-template-columns:1fr}}
+@media(max-width:540px){.sourceGrid,.flow{grid-template-columns:1fr}}
+
+.performanceCard{scroll-margin-top:96px;margin:22px 0;padding:24px;border:1px solid #dddff4;border-left:4px solid #5235ff;border-radius:20px;background:#fff;box-shadow:0 2px 8px #15204008}
+.performanceHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.performanceHeader h3{font-size:20px;margin:0 0 6px;color:#11182c}.performanceHeader p{font-size:14px;line-height:1.5;color:#596982;margin:0}
+.performanceRefresh{border:1px solid #dce4f0;border-radius:10px;background:#f8faff;color:#3420b4;padding:10px 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}.performanceRefresh:focus-visible{outline:3px solid #5235ff;outline-offset:3px}
+.performanceValue{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:20px 0 6px}.performanceValue span{font-size:16px;font-weight:700;color:#33415e}.performanceValue strong{font-size:36px;color:#442cc6;line-height:1.25;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.performanceTestCount{font-size:15px;color:#52627e;margin:0;line-height:1.6}.performanceState{font-size:14px;color:#426852;line-height:1.5;margin:12px 0 0}.performanceState.error{color:#a12840}
+.performanceDisclaimer{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#f6f7fc;color:#53617b;font-size:14px;line-height:1.6}
+@media(max-width:540px){.performanceCard{padding:20px}.performanceValue strong{font-size:32px}.performanceHeader{align-items:flex-start}.performanceHeader h3{font-size:20px}}
+
+.performanceMetrics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.performanceMetrics span{background:#f5f7fc;border:1px solid #e6eaf3;border-radius:9px;padding:8px 10px;color:#647597;font-size:11px}.performanceMetrics b{color:#1f2a44;margin-left:4px;font-variant-numeric:tabular-nums}
+</style><style>
+/* IBM Telco churn-rate dashboard: responsive, data-derived SVG panels. */
+.churnRatePanel{margin:20px 0 24px;overflow:hidden}
+.churnRatePanel .panelHead{gap:16px;align-items:center}
+.churnRatePanel .panelHead h3{margin:0}
+.churnRatePanel .panelHead p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.churnChartGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:18px 20px 8px}
+.churnChartCard{min-width:0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 14px 8px}
+.churnChartCard h4{margin:0 0 2px;color:var(--ink);font-size:14px;font-weight:800}
+.churnChartCard .chartSub{margin:0 0 2px;color:var(--muted);font-size:10px}
+.churnRateSvg{display:block;width:100%;height:auto;overflow:visible}
+.churnChartNote{padding:0 22px 18px;color:var(--muted);font-size:11px;line-height:1.55}
+.churnChartError{padding:20px;color:#a33345;font-size:13px}
+@media(max-width:760px){.churnChartGrid{grid-template-columns:1fr;padding:14px}.churnRatePanel .panelHead{align-items:flex-start;flex-direction:column}}
+
+/* ChurnNet-inspired SHAP analysis */
+.shapGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.shapCard{background:#fff;border:1px solid #e8edf5;border-radius:20px;padding:22px;box-shadow:0 2px 8px #15204008;min-width:0}
+.shapCard h3{margin:0 0 8px;font-size:16px}
+.shapMuted{color:#7183a4;font-size:11px;line-height:1.6}
+.shapMeta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.shapMeta span{background:#f5f7fc;border:1px solid #e6eaf3;border-radius:9px;padding:8px 10px;color:#647597;font-size:10px}
+.shapBars{display:grid;gap:13px;margin-top:20px}
+.shapBarRow{display:grid;grid-template-columns:115px minmax(40px,1fr) 65px;gap:10px;align-items:center;font-size:11px}
+.shapBarTrack{height:10px;background:#eff2f7;border-radius:99px;overflow:hidden}
+.shapBarFill{height:100%;background:#6255ff;border-radius:99px}
+.shapBarValue{text-align:right;font-variant-numeric:tabular-nums;color:#53627e}
+.shapLookup{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.shapLookup input{flex:1;min-width:190px;height:44px;border:1px solid #dce4f0;border-radius:12px;padding:0 13px}
+.shapLookup button{border:0;border-radius:12px;background:#5336ff;color:white;padding:0 18px;font-weight:800;cursor:pointer}
+.shapResult{margin-top:18px}
+.shapResultGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.shapStat{background:#f7f9fc;border-radius:13px;padding:14px}
+.shapStat small{display:block;color:#7183a4;font-size:10px}
+.shapStat b{display:block;margin-top:5px;font-size:19px}
+.shapContribution{display:grid;grid-template-columns:140px 1fr 75px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf0f6;font-size:11px}
+.shapContributionTrack{height:8px;background:#eff2f7;border-radius:99px;overflow:hidden}
+.shapContributionFill{height:100%;border-radius:99px}
+.shapPositive{background:#08bd82}
+.shapNegative{background:#fa385c}
+.shapError{color:#b42345;background:#fff2f4;padding:12px;border-radius:10px;font-size:12px}
+@media(max-width:760px){.shapGrid{grid-template-columns:1fr}.shapResultGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.shapBarRow{grid-template-columns:95px minmax(35px,1fr) 58px}.shapContribution{grid-template-columns:110px 1fr 65px}.shapCard{padding:17px}}
+
+</style></head><body><div class="loginPage" id="loginView"><main class="loginShell">
+<section class="loginBrand">
+<div class="loginLogo">♧</div>
+<div class="eyebrow">CHURNNET XAI CONSOLE</div>
+<h1>Retention intelligence for every customer conversation.</h1>
+<p>Customers can review their own churn outlook. Managers get access to scoring, drivers and batch workflows.</p>
+<div class="accessList"><span>✓ Role-based access</span><span>✓ Explainable predictions</span><span>✓ Responsive dashboard</span></div>
+</section>
+<section class="loginCard">
+<div><div class="eyebrow">SECURE WORKSPACE</div><h2>Welcome back</h2><p>Sign in with your Customer or Manager account.</p></div>
+<form id="loginForm">
+<div class="field"><label>EMAIL ADDRESS</label><input autocomplete="username" id="email" placeholder="name@company.com" required="" type="email"/></div>
+<div class="field"><label>PASSWORD</label><input autocomplete="current-password" id="password" placeholder="Enter password" required="" type="password"/></div>
+<div class="loginError" id="loginError" role="alert"></div>
+<button class="loginButton" type="submit">Sign in →</button>
+</form>
+<div class="demoAccounts">
+<strong>Demo accounts</strong>
+<button data-email="manager@churnnet.ai" data-password="manager123" type="button"><span>Manager</span><small>manager@churnnet.ai · manager123</small></button>
+<button data-email="customer@churnnet.ai" data-password="customer123" type="button"><span>Customer</span><small>customer@churnnet.ai · customer123</small></button>
+</div>
+</section>
+
+
+</main></div><div hidden="" id="dashboardView">
+<div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">♧</div><div><strong>ChurnNet</strong><small>XAI CONSOLE</small></div></div><div class="label">WORKSPACE</div><nav class="nav"><button class="active" data-tab="overview"><span class="ico">◉</span>Overview</button><button class="managerOnly" data-tab="batch"><span class="ico">▧</span>Batch scoring</button><button class="managerOnly" data-tab="model"><span class="ico">♢</span>Model Performance</button><button class="managerOnly" data-tab="data"><span class="ico">⇄</span>Data &amp; access</button><button class="managerOnly" data-tab="deepxai"><span class="ico">?</span>Deep Learning Explainability</button></nav><div class="statusbox"><h4>✣ MODEL STATUS</h4><strong>XGBoost + TreeSHAP API</strong><p>Predictions require trained artifacts and approved working libraries.</p><div class="ready">● Local academic demonstration</div></div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">TELECOM RETENTION INTELLIGENCE</div><h1>Customer churn workspace</h1></div><div class="topactions"><span class="roleBadge" id="roleBadge"></span><span class="pill" id="apiConnectionState">● Checking API</span><button class="btn" id="refresh">↻   Refresh score</button><button class="btn logout" id="logoutButton">Logout</button></div></header>
+<div class="content tabView" id="overviewView"><section class="hero"><div><span class="tag">ϟ   Explainable prediction layer</span><h2>Turn churn probability into your next best retention action.</h2><p>Score one customer in seconds, understand which signals moved the result, or upload your CRM export for an at-risk queue.</p><div class="heroActions"><button class="btn primary" onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})">▶  Run a customer score</button><button class="btn secondary" data-open-tab="batch">▦  Upload batch</button></div></div><div class="model managerOnly"><div class="modelHead"><span>Current model</span><span class="online">API CHECK</span></div><h3>XGBoost Classifier</h3><small>Gradient-boosted trees · TreeSHAP</small><div class="modelnums"><div><b>500</b><span>MAX ROWS</span></div><div><b>XAI</b><span>DRIVERS</span></div></div></div></section>
+<section class="kpis"><div class="kpi"><div class="kpiTop"><span>Live risk score</span><span class="kicon red">ϟ</span></div><b class="riskValue">—</b><small>High risk band</small></div><div class="kpi"><div class="kpiTop"><span>Retention outlook</span><span class="kicon green">♢</span></div><b class="stayValue">—</b><small>Probability of staying</small></div><div class="kpi"><div class="kpiTop"><span>Drivers surfaced</span><span class="kicon violet">◎</span></div><b>—</b><small>Signed feature signals</small></div><div class="kpi managerOnly"><div class="kpiTop"><span>Batch capacity</span><span class="kicon blue">♙</span></div><b>500</b><small>Rows per inference run</small></div></section>
+<section class="performanceCard managerOnly" id="modelPerformanceOverview" aria-label="Model Performance">
+<div class="performanceHeader"><div><h3>Model Performance</h3><p>XGBoost Classifier · Held-out test evaluation</p></div><button class="performanceRefresh" type="button" data-refresh-performance>Refresh metrics</button></div>
+<div class="performanceValue"><span>Test Accuracy:</span><strong data-model-accuracy>—</strong></div>
+<p class="performanceTestCount" data-model-test-count>Loading test-set details…</p><div class="performanceMetrics" aria-label="Additional held-out metrics"><span>Precision <b data-model-metric="precision">—</b></span><span>Recall <b data-model-metric="recall">—</b></span><span>F1 <b data-model-metric="f1">—</b></span><span>ROC-AUC <b data-model-metric="roc_auc">—</b></span><span>MCC <b data-model-metric="mcc">—</b></span><span>Decision threshold <b data-model-threshold>—</b></span></div>
+<p class="performanceState" data-model-performance-state aria-live="polite">Fetching saved evaluation from the backend…</p>
+<p class="performanceDisclaimer">Accuracy measures correct Churn / No Churn predictions on test customers; it is not an individual customer’s churn probability. <b>Live scoring uses the saved XGBoost model and native TreeSHAP.</b> Saved evaluation can still be displayed if live inference is unavailable.</p>
+</section>
+<section class="panel churnRatePanel" id="datasetChurnRates" aria-labelledby="churnRatesTitle">
+  <div class="panelHead"><div><h3 id="churnRatesTitle">Churn rate by customer segment</h3><p>Observed churn rates from the original IBM Telco customer records</p></div><span class="badge" id="churnDatasetBadge">IBM TELCO · 7,043 CUSTOMERS</span></div>
+  <div class="churnChartGrid" id="churnRateCharts" aria-live="polite"><p class="churnChartError">Loading dataset segment rates…</p></div>
+  <p class="churnChartNote" id="churnChartNote">Rates are calculated as Churn=Yes customers ÷ all customers in that segment. The “n” label is the segment size. These are descriptive group rates—not SHAP importance scores or causal effects.</p>
+</section>
+<section class="workspace"><div class="panel" id="profile"><div class="panelHead"><div><h3>Customer profile</h3><p>IBM Telco-style features mapped to the live prediction API.</p></div><span class="badge">SINGLE INFERENCE</span></div><div class="formBody"><form id="scoreForm">
+<div class="section"><div class="sectionTitle"><span class="num">01</span>Customer basics</div><div class="grid"><div class="field"><label>CUSTOMER ID</label><select id="customerId"><option value="CUST-0421">CUST-0421</option><option value="CUST-0178">CUST-0178</option><option value="CUST-1034">CUST-1034</option><option value="CUST-2256">CUST-2256</option><option value="CUST-3091">CUST-3091</option></select></div><div class="field"><label>GENDER</label><select><option>Female</option><option>Male</option></select></div><div class="field"><label>TENURE (MONTHS)</label><input id="tenure" type="number" value="9"/></div><div class="field"><label>MONTHLY CHARGES</label><input id="monthly" step=".1" type="number" value="89.5"/></div><div class="toggleField"><label>SENIOR CITIZEN</label><div class="toggleRow"><span>No</span><button class="switch" type="button"></button></div></div><div class="toggleField"><label>PARTNER</label><div class="toggleRow"><span>No</span><button class="switch" type="button"></button></div></div><div class="toggleField"><label>DEPENDENTS</label><div class="toggleRow"><span>No</span><button class="switch" type="button"></button></div></div><div class="field"><label>TOTAL CHARGES</label><input type="number" value="680"/></div></div></div>
+<div class="section"><div class="sectionTitle"><span class="num cyan">02</span>Service footprint</div><div class="grid"><div class="toggleField"><label>PHONE SERVICE</label><div class="toggleRow"><span>Yes</span><button class="switch on" type="button"></button></div></div><div class="field"><label>MULTIPLE LINES</label><select><option>No</option><option>Yes</option><option>No phone service</option></select></div><div class="field"><label>INTERNET SERVICE</label><select id="internet"><option>Fiber optic</option><option>DSL</option><option>No</option></select></div><div class="field"><label>ONLINE SECURITY</label><select id="security"><option>No</option><option>Yes</option><option>No internet service</option></select></div><div class="field"><label>ONLINE BACKUP</label><select><option>No</option><option>Yes</option><option>No internet service</option></select></div><div class="field"><label>DEVICE PROTECTION</label><select><option>No</option><option>Yes</option><option>No internet service</option></select></div><div class="field"><label>TECH SUPPORT</label><select id="support"><option>No</option><option>Yes</option><option>No internet service</option></select></div><div class="field"><label>STREAMING TV</label><select><option>Yes</option><option>No</option><option>No internet service</option></select></div><div class="field"><label>STREAMING MOVIES</label><select><option>Yes</option><option>No</option><option>No internet service</option></select></div></div></div>
+<div class="section"><div class="sectionTitle"><span class="num orange">03</span>Billing &amp; commitment</div><div class="grid"><div class="field"><label>CONTRACT</label><select id="contract"><option>Month-to-month</option><option>One year</option><option>Two year</option></select></div><div class="toggleField"><label>PAPERLESS BILLING</label><div class="toggleRow"><span>Yes</span><button class="switch on" type="button"></button></div></div><div class="field" style="grid-column:span 2"><label>PAYMENT METHOD</label><select id="payment"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></div></div></div>
+<div class="formFoot">ⓘ   Risk score is decision support, not a final customer action.<br/><button class="predict" type="submit">ϟ   Predict churn risk</button></div></form></div></div>
+<div class="panel"><div class="result"><div class="resultTitle"><div><small>PREDICTION OUTPUT</small><h3 id="resultId">Awaiting input</h3></div><span class="risk" id="riskBand">NOT PREDICTED</span></div><div class="donut" id="donut"><div class="donutText"><b class="riskValue">—</b><small>CHURN PROBABILITY</small></div></div><div class="alert"><span class="kicon red">◎</span><div><b id="alertTitle">No model result</b><p id="alertText">Enter a customer profile and run the saved model.</p></div></div><div class="drivers"><h4>TreeSHAP feature contributions · log-odds</h4><p>No explanation yet. Run a prediction to see customer-specific drivers.</p></div><div class="note">ⓘ   TreeSHAP values are signed log-odds contributions relative to the model baseline; they are not probability-point changes or causal effects.</div></div></div></section>
+<section class="panel explain"><div class="explainIcon">✣</div><div><h4>How the explanation is generated</h4><p>XGBoost produces the probability. Native TreeSHAP explains signed log-odds contributions; it does not establish causality or increase accuracy.</p></div><a data-open-tab="model" href="#">View model notes  ›</a></section><footer class="footer"><span>ChurnNet XAI Console · decision-support prototype</span><span id="time">Scored just now</span></footer></div><div class="content tabView" hidden="" id="batchView">
+<section class="hero compactHero"><div><span class="tag">▦   Batch scoring workspace</span><h2>Prioritize your retention queue.</h2><p>Upload a CSV containing customer records, score up to 500 rows, and review the highest-risk customers first.</p></div><div class="model"><div class="modelHead"><span>Batch service</span><span class="online">READY</span></div><h3>CSV inference</h3><small>Accepted format: comma-separated values</small><div class="modelnums"><div><b>500</b><span>MAX ROWS</span></div><div><b>CSV</b><span>FORMAT</span></div></div></div></section>
+<section class="batchHeader"><div><div class="eyebrow">BATCH SCORING</div><h3>Scored customer queue</h3><p>Upload a file to populate the queue and rank customers by churn probability.</p></div><button class="btn" id="downloadTemplate">↓  Download input template</button></section>
+<section class="batchGrid"><div class="panel uploadPanel"><label class="dropZone" for="csvFile"><span class="uploadIcon">↥</span><b>Drop or choose a file</b><small>CSV only · maximum 500 customer rows</small><input accept=".csv,text/csv" hidden="" id="csvFile" type="file"/></label><ul class="checks"><li>✓ Server-side normalization</li><li>✓ Risk band for every customer</li><li>✓ Average risk summary</li></ul></div><div class="panel queuePanel"><div class="queueTitle"><div><h4>Scored customer queue</h4><small id="queueSubtitle">Upload a file to populate results.</small></div><span class="badge" id="rowCount">0 ROWS</span></div><div class="emptyQueue" id="emptyQueue"><b>No batch loaded yet</b><span>Use the uploader to score customers and surface the highest-risk records.</span></div><div class="tableWrap" hidden="" id="queueTable"><table><thead><tr><th>Customer ID</th><th>Tenure</th><th>Monthly</th><th>Risk</th><th>Band</th></tr></thead><tbody id="queueBody"></tbody></table></div></div></section>
+<footer class="footer"><span>ChurnNet XAI Console · batch decision support</span><span>Capacity: 500 rows</span></footer></div><div class="content tabView" hidden="" id="modelView">
+<section class="hero compactHero"><div><span class="tag">✣   Model documentation</span><h2>Understand how the selected model produces each score.</h2><p>XGBoost predicts churn probability. Native TreeSHAP explains signed feature contributions on the log-odds scale.</p></div><div class="model"><div class="modelHead"><span>Current model</span><span class="online">API CHECK</span></div><h3>XGBoost Classifier</h3><small>Gradient-boosted trees · TreeSHAP</small><div class="modelnums"><div><b>v0.1</b><span>VERSION</span></div><div><b>XAI</b><span>OUTPUT</span></div></div></div></section>
+<section class="performanceCard managerOnly" id="modelPerformanceDetails" aria-label="Model Performance">
+<div class="performanceHeader"><div><h3>Model Performance</h3><p>XGBoost Classifier · Held-out test evaluation</p></div><button class="performanceRefresh" type="button" data-refresh-performance>Refresh metrics</button></div>
+<div class="performanceValue"><span>Test Accuracy:</span><strong data-model-accuracy>—</strong></div>
+<p class="performanceTestCount" data-model-test-count>Loading test-set details…</p><div class="performanceMetrics" aria-label="Additional held-out metrics"><span>Precision <b data-model-metric="precision">—</b></span><span>Recall <b data-model-metric="recall">—</b></span><span>F1 <b data-model-metric="f1">—</b></span><span>ROC-AUC <b data-model-metric="roc_auc">—</b></span><span>MCC <b data-model-metric="mcc">—</b></span><span>Decision threshold <b data-model-threshold>—</b></span></div>
+<p class="performanceState" data-model-performance-state aria-live="polite">Fetching saved evaluation from the backend…</p>
+<p class="performanceDisclaimer">Accuracy measures correct Churn / No Churn predictions on test customers; it is not an individual customer’s churn probability. <b>Live scoring uses the saved XGBoost model and native TreeSHAP.</b> Saved evaluation can still be displayed if live inference is unavailable.</p>
+</section>
+<section class="modelGrid"><div class="panel notesPanel"><div class="panelHead"><div><h3>Model notes</h3><p>Selected XGBoost model + native TreeSHAP explanations.</p></div></div><div class="notesBody"><div class="architecture"><div class="eyebrow">ARCHITECTURE</div><b>Gradient-boosted decision trees with native TreeSHAP contributions.</b><p>The prediction and signed contributions are returned by the same scoring request.</p></div><div class="noteCards"><div><b>Encoded features</b><p>IBM Telco categories and numeric values are transformed by the saved training preprocessor.</p></div><div><b>Tree regularization</b><p>Depth, learning rate, and regularization control model complexity.</p></div><div><b>Decision threshold</b><p>The 0.415 churn cutoff was chosen using development out-of-fold predictions to respect the stated recall floor.</p></div><div><b>SHAP explanation</b><p>Explains model outputs; does not itself predict churn or establish causes.</p></div></div></div></div><div class="panel checklist"><div class="eyebrow">INTEGRATION CHECKLIST</div><p>●  Frontend form maps IBM Telco-style fields</p><p>●  Prediction route returns risk and XAI</p><p>●  Batch normalization is connected</p><p>●  Customer and Manager access enabled</p><div class="note">Local academic prototype. Login and role controls are browser demos, not secure backend authorization. Live prediction requires a healthy XGBoost + TreeSHAP API.</div></div></section>
+<footer class="footer"><span>ChurnNet XAI Console · model documentation</span><span>XGBoost held-out evaluation artifacts</span></footer></div><div class="content tabView" hidden id="dataView">
+<section class="hero compactHero"><div><span class="tag">⇄ &nbsp; Data integration &amp; role access</span><h2>Know where customer data comes from and who can use it.</h2><p>This local prototype accepts customer details through the Flask API or a controlled CSV upload.</p></div><div class="model"><div class="modelHead"><span>Integration mode</span><span class="online">SECURE</span></div><h3>CRM + Billing API</h3><small>Role-based access · encrypted transport</small><div class="modelnums"><div><b>4</b><span>DATA SOURCES</span></div><div><b>2</b><span>USER ROLES</span></div></div></div></section>
+<section class="dataIntro"><div class="eyebrow">APPROVED CUSTOMER DATA SOURCES</div><div class="sourceGrid"><div class="panel sourceCard"><div class="sourceIcon">CRM</div><h4>Customer CRM</h4><p>Customer ID, demographics, tenure, partner and dependent information.</p></div><div class="panel sourceCard"><div class="sourceIcon">$</div><h4>Billing system</h4><p>Monthly charges, total charges, contract, payment method and paperless billing.</p></div><div class="panel sourceCard"><div class="sourceIcon">⌁</div><h4>Service systems</h4><p>Phone, internet, security, backup, device protection, streaming and tech support.</p></div><div class="panel sourceCard"><div class="sourceIcon">CSV</div><h4>Batch upload</h4><p>Authorized managers can upload a standardized CSV export for up to 500 customers.</p></div></div></section>
+<section class="panel flowPanel"><div class="eyebrow">END-TO-END DATA FLOW</div><h3>How customer data becomes a retention action</h3><div class="flow"><div class="flowStep"><span class="num">01</span><b>Telecom data sources</b><small>CRM, billing, service and complaint records</small></div><div class="flowStep"><span class="num cyan">02</span><b>Secure data collection</b><small>REST API or approved CSV import</small></div><div class="flowStep"><span class="num orange">03</span><b>Data preprocessing</b><small>Validation, cleaning, encoding and normalization</small></div><div class="flowStep"><span class="num">04</span><b>ChurnNet + XAI</b><small>Churn probability, risk level and important reasons</small></div><div class="flowStep"><span class="num cyan">05</span><b>Retention action</b><small>Manager intervention, personalized offers and outcome tracking</small></div></div></section>
+<section class="accessGrid"><div class="panel accessCard"><span class="badge">MANAGER / CUSTOMER CARE</span><h3>Operational access</h3><ul><li>View all approved customer records</li><li>Select a customer and run a score</li><li>Review churn drivers and recommended actions</li><li>Upload CSV files and prioritize the retention queue</li><li>Access model notes and integration status</li></ul></div><div class="panel accessCard"><span class="badge">CUSTOMER</span><h3>Restricted self-service access</h3><ul><li>View only their own customer ID</li><li>Review their own service profile</li><li>See a simplified personal risk outlook</li><li>Cannot access other customers or batch data</li><li>Cannot access model administration</li></ul></div></section>
+<section class="panel privacy"><div class="eyebrow">PRIVACY &amp; GOVERNANCE</div><h3>Production security rules</h3><p>Use company SSO or OAuth, encrypt data in transit and at rest, log manager activity, and apply least-privilege access. The current browser version uses demo records only. Replace demo storage with authenticated backend endpoints such as <code>GET /api/customers</code> and <code>POST /api/predict</code>.</p></section>
+<footer class="footer"><span>ChurnNet XAI Console · data governance</span><span>Telecom data → Secure API → ChurnNet + XAI → Retention action</span></footer></div>
+<div class="content tabView" hidden id="deepxaiView">
+  <section class="hero compactHero">
+    <div>
+      <span class="tag">? Deep learning explainability</span>
+      <h2>Understand the signals behind customer churn predictions.</h2>
+      <p>Explore grouped SHAP feature importance and individual customer explanations from the ChurnNet-inspired deep learning experiment.</p>
+    </div>
+    <div class="model">
+      <div class="modelHead"><span>Analysis model</span><span class="online">SHAP READY</span></div>
+      <h3>ChurnNet-inspired</h3>
+      <small>Deep learning ? GradientExplainer</small>
+      <div class="modelnums"><div><b>200</b><span>TEST CUSTOMERS</span></div><div><b>19</b><span>FEATURES</span></div></div>
+    </div>
+  </section>
+
+  <div class="shapMeta">
+    <span>Model: ChurnNet-inspired</span>
+    <span>Explainer: SHAP GradientExplainer</span>
+    <span>Sample: 200 stratified held-out test customers</span>
+    <span>Feature groups: 19 original features</span>
+  </div>
+
+  <section class="shapGrid">
+    <article class="shapCard">
+      <h3>Global feature importance</h3>
+      <p class="shapMuted">Top 10 features ranked by mean absolute grouped SHAP value. Larger values indicate greater average contribution magnitude.</p>
+      <div id="globalShapState" class="shapMuted" aria-live="polite">Loading global SHAP analysis?</div>
+      <div id="globalShapBars" class="shapBars"></div>
+    </article>
+    <article class="shapCard">
+      <h3>How to read SHAP values</h3>
+      <p class="shapMuted">SHAP values describe how each feature contributes to the model output relative to its expected output.</p>
+      <div class="shapMeta">
+        <span>Positive contribution: pushes model output higher</span>
+        <span>Negative contribution: pushes model output lower</span>
+      </div>
+      <p class="shapMuted">Global importance uses mean absolute grouped SHAP values. Mean signed SHAP indicates average direction across the sample. Individual customers can have different contribution directions.</p>
+      <p class="shapMuted">These values are not probability-point changes and do not establish causal effects.</p>
+    </article>
+  </section>
+
+  <section class="shapCard">
+    <h3>Individual customer explanation</h3>
+    <p class="shapMuted">Search a customer ID included in the 200-customer SHAP analysis sample.</p>
+    <form class="shapLookup" id="customerShapForm">
+      <input id="customerShapId" type="text" maxlength="64" placeholder="Enter customer ID (example: 2754-SDJRD)" required />
+      <button type="submit" id="customerShapButton">Explain customer</button>
+    </form>
+    <div id="customerShapState" class="shapResult shapMuted" aria-live="polite">No customer selected yet.</div>
+    <div id="customerShapResult" class="shapResult"></div>
+  </section>
+
+  <p class="shapMuted" style="margin-top:18px">Research analysis only: this ChurnNet-inspired model is separate from the live XGBoost + TreeSHAP prediction service. Global analysis is based on a stratified sample of 200 held-out test customers.</p>
+  <footer class="footer"><span>ChurnNet XAI Console ? Deep Learning Explainability</span><span>ChurnNet-inspired ? GradientExplainer ? Grouped SHAP</span></footer>
+</div>
+</main></div>
+
+
+</div><script>const DEMO_USERS = [
+  { email: 'manager@churnnet.ai', password: 'manager123', role: 'manager', name: 'Retention Manager' },
+  { email: 'customer@churnnet.ai', password: 'customer123', role: 'customer', name: 'CUST-0421' }
+];
+
+function currentUser() {
+  try { return JSON.parse(sessionStorage.getItem('churnnetUser')); }
+  catch { return null; }
+}
+
+function signIn(email, password) {
+  const user = DEMO_USERS.find(u => u.email === email.trim().toLowerCase() && u.password === password);
+  if (!user) return false;
+  sessionStorage.setItem('churnnetUser', JSON.stringify({ email: user.email, role: user.role, name: user.name }));
+  return true;
+}
+
+function signOut() {
+  sessionStorage.removeItem('churnnetUser');
+  location.reload();
+}
+
+function requireAuth() {
+  const user = currentUser();
+  return user;
+  return user;
+}
+</script><script>const activeUser=currentUser();const loginView=document.getElementById('loginView');const dashboardView=document.getElementById('dashboardView');loginView.hidden=!!activeUser;dashboardView.hidden=!activeUser;const loginForm=document.getElementById('loginForm');if(loginForm)loginForm.addEventListener('submit',event=>{event.preventDefault();const e=document.getElementById('email'),p=document.getElementById('password'),error=document.getElementById('loginError');if(signIn(e.value,p.value))location.reload();else error.textContent='Invalid email or password.'});document.querySelectorAll('[data-email]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('email').value=button.dataset.email;document.getElementById('password').value=button.dataset.password;document.getElementById('loginError').textContent=''}));</script><script>document.querySelectorAll('.switch').forEach(s=>s.addEventListener('click',()=>{s.classList.toggle('on');const label=s.previousElementSibling;label.textContent=s.classList.contains('on')?'Yes':'No'}));
+function fieldLabel(text){return text.toUpperCase().replace(/[^A-Z0-9]/g,'');}
+const fieldMap={CUSTOMERID:'customerId',GENDER:'gender',TENUREMONTHS:'tenure',MONTHLYCHARGES:'monthlyCharges',SENIORCITIZEN:'seniorCitizen',PARTNER:'partner',DEPENDENTS:'dependents',TOTALCHARGES:'totalCharges',PHONESERVICE:'phoneService',MULTIPLELINES:'multipleLines',INTERNETSERVICE:'internetService',ONLINESECURITY:'onlineSecurity',ONLINEBACKUP:'onlineBackup',DEVICEPROTECTION:'deviceProtection',TECHSUPPORT:'techSupport',STREAMINGTV:'streamingTV',STREAMINGMOVIES:'streamingMovies',CONTRACT:'contract',PAPERLESSBILLING:'paperlessBilling',PAYMENTMETHOD:'paymentMethod'};
+function formPayload(){
+ const payload={};
+ document.querySelectorAll('#scoreForm .field,#scoreForm .toggleField').forEach(field=>{
+  const key=fieldMap[fieldLabel(field.querySelector('label').textContent)];if(!key)return;
+  const input=field.querySelector('input,select');
+  payload[key]=input?input.value:field.querySelector('.switch').classList.contains('on');
+ });
+ ['tenure','monthlyCharges','totalCharges'].forEach(key=>payload[key]=payload[key]===''?null:Number(payload[key]));
+ payload.seniorCitizen=payload.seniorCitizen?1:0;
+ return payload;
+}
+function safeText(value){const node=document.createElement('span');node.textContent=String(value);return node.innerHTML;}
+let scoring=false;
+function resetPrediction(message='Enter customer details and run the trained model.'){
+ document.querySelectorAll('.riskValue,.stayValue').forEach(n=>n.textContent='—');
+ document.getElementById('riskBand').textContent='NOT PREDICTED';
+ document.getElementById('donut').style.background='#edf1f7';
+ document.getElementById('alertTitle').textContent='No model result';
+ document.getElementById('alertText').textContent=message;
+ document.querySelector('.drivers').innerHTML='<h4>TreeSHAP contributions · log-odds</h4><p>No explanation yet.</p>';
+ document.querySelector('.kpis .kpi:nth-child(3) b').textContent='—';
+}
+async function predictPayload(payload){
+ const response=await fetch('/api/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ const data=await response.json();if(!response.ok)throw new Error(data.error||'Prediction failed');
+ if(data.engine_mode!=='xgboost_treeshap')throw new Error('Real XGBoost + TreeSHAP is not available');return data;
+}
+async function score(){
+ if(scoring||!currentUser())return;
+ const form=document.getElementById('scoreForm');if(!form.reportValidity())return;
+ scoring=true;const button=form.querySelector('.predict');button.disabled=true;button.textContent='Analyzing XGBoost + TreeSHAP…';
+ resetPrediction('Analyzing the trained model; SHAP can take several seconds.');
+ try{
+  const data=await predictPayload(formPayload());const percent=data.probability*100;
+  document.querySelectorAll('.riskValue').forEach(n=>n.textContent=percent.toFixed(1)+'%');
+  document.querySelector('.stayValue').textContent=(100-percent).toFixed(1)+'%';
+  const color=data.riskBand==='High'?'#cf3f55':data.riskBand==='Medium'?'#d5803b':'#16845b';
+  const ring=document.getElementById('donut');ring.style.background=`conic-gradient(${color} 0 ${percent}%,#edf1f7 ${percent}%)`;
+  const badge=document.getElementById('riskBand');badge.textContent=data.riskBand.toUpperCase()+' RISK';badge.style.color=color;badge.style.background=color+'15';
+  document.getElementById('resultId').textContent=data.customerId;
+  const box=document.querySelector('.alert');box.style.borderColor=color;box.style.background=color+'0d';
+  const title=document.getElementById('alertTitle');title.textContent=data.prediction==='Churn'?'Likely to churn':'Likely to stay';title.style.color=color;
+  document.getElementById('alertText').textContent=data.recommendation+' (Not a guaranteed outcome.)';
+  document.querySelector('.kpis .kpi:first-child small').textContent=data.riskBand+' risk band';
+  document.querySelector('.kpis .kpi:nth-child(3) b').textContent=data.explanation.length;
+  const largest=Math.max(...data.topDrivers.map(d=>Math.abs(d.impact)),.0001);
+  document.querySelector('.drivers').innerHTML='<h4>TreeSHAP contributions · log-odds</h4>'+data.topDrivers.map(d=>`<div class="driver"><div class="driverHead"><span>${safeText(d.feature)}</span><b style="color:${d.impact>=0?'#b52e4b':'#16845b'}">${d.impact>=0?'+':''}${d.impact.toFixed(4)}</b></div><div class="bar"><i style="width:${Math.abs(d.impact)/largest*100}%;background:${d.impact>=0?'#d95670':'#16845b'}"></i></div><small>${safeText(d.explanation)}</small></div>`).join('');
+  document.getElementById('time').textContent='Real XGBoost + TreeSHAP · '+new Date().toLocaleTimeString();
+ }catch(error){resetPrediction(error.message);}finally{scoring=false;button.disabled=false;button.textContent='ϟ Predict churn risk';}
+}
+document.querySelectorAll('#scoreForm input[type=number]').forEach(input=>{input.min='0';input.required=true;});
+document.getElementById('tenure').step='1';
+document.getElementById('scoreForm').addEventListener('submit',e=>{e.preventDefault();score();});
+document.getElementById('refresh').addEventListener('click',score);
+resetPrediction();
+
+// Role-based access
+const user = currentUser();
+if (user) {
+  document.body.classList.toggle('customerMode', user.role === 'customer');
+  const badge = document.getElementById('roleBadge');
+  const roleLabels = { admin: 'ADMIN ACCESS', manager: 'MANAGER ACCESS', analyst: 'ANALYST ACCESS', viewer: 'VIEWER ACCESS' };
+  if (badge) badge.textContent = roleLabels[user.role] || user.role.toUpperCase() + ' ACCESS';
+  if (user.role === 'customer') {
+    const idInput = document.getElementById('customerId');
+    if (idInput) { idInput.value = user.name; idInput.disabled = true; }
+    const title = document.querySelector('.topbar h1');
+    if (title) title.textContent = 'My churn outlook';
+  }
+}
+const logoutButton = document.getElementById('logoutButton');
+if (logoutButton) logoutButton.addEventListener('click', signOut);
+
+// Demo customer selector for managers
+const customerProfiles = {
+  'CUST-0421': { tenure: 9, monthly: 89.5, contract: 'Month-to-month', payment: 'Electronic check', internet: 'Fiber optic', security: 'No', support: 'No' },
+  'CUST-0178': { tenure: 38, monthly: 64.2, contract: 'One year', payment: 'Credit card (automatic)', internet: 'DSL', security: 'Yes', support: 'Yes' },
+  'CUST-1034': { tenure: 3, monthly: 99.8, contract: 'Month-to-month', payment: 'Electronic check', internet: 'Fiber optic', security: 'No', support: 'No' },
+  'CUST-2256': { tenure: 61, monthly: 54.4, contract: 'Two year', payment: 'Bank transfer (automatic)', internet: 'DSL', security: 'Yes', support: 'Yes' },
+  'CUST-3091': { tenure: 17, monthly: 78.6, contract: 'Month-to-month', payment: 'Mailed check', internet: 'Fiber optic', security: 'Yes', support: 'No' }
+};
+const customerSelector = document.getElementById('customerId');
+if (customerSelector) customerSelector.addEventListener('change', () => {
+  const profile = customerProfiles[customerSelector.value];
+  if (!profile) return;
+  tenure.value = profile.tenure;
+  monthly.value = profile.monthly;
+  contract.value = profile.contract;
+  payment.value = profile.payment;
+  internet.value = profile.internet;
+  security.value = profile.security;
+  support.value = profile.support;
+  score();
+});
+
+
+function openTab(name){
+  document.querySelectorAll('.tabView').forEach(v=>v.hidden=true);
+  const target=document.getElementById(name+'View'); if(target) target.hidden=false;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>openTab(b.dataset.tab)));
+document.querySelectorAll('[data-open-tab]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openTab(b.dataset.openTab)}));
+const templateBtn=document.getElementById('downloadTemplate');
+const csvHeaders=['customerID','gender','SeniorCitizen','Partner','Dependents','tenure','PhoneService','MultipleLines','InternetService','OnlineSecurity','OnlineBackup','DeviceProtection','TechSupport','StreamingTV','StreamingMovies','Contract','PaperlessBilling','PaymentMethod','MonthlyCharges','TotalCharges'];
+if(templateBtn)templateBtn.addEventListener('click',()=>{const csv=csvHeaders.join(',')+'\nCUST-5001,Female,0,No,No,12,Yes,No,DSL,No,No,No,No,No,No,Month-to-month,Yes,Electronic check,79.50,954\n';const a=document.createElement('a');const objectURL=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=objectURL;a.download='churnnet-input-template.csv';a.click();URL.revokeObjectURL(objectURL);});
+function parseCustomerCSV(text){
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){row.push(cell);cell='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell='';}else cell+=c;}
+ row.push(cell);if(row.some(v=>v.trim()))rows.push(row);if(quoted)throw new Error('Invalid CSV quoting');
+ const headers=(rows.shift()||[]).map(v=>v.trim().replace(/^\uFEFF/,''));return rows.map(values=>Object.fromEntries(headers.map((h,i)=>[h,values[i]??''])));
+}
+const csvFile=document.getElementById('csvFile');
+if(csvFile)csvFile.addEventListener('change',async()=>{
+ const file=csvFile.files[0];if(!file||currentUser()?.role!=='manager')return;
+ const subtitle=document.getElementById('queueSubtitle'),body=document.getElementById('queueBody');
+ try{
+  if(file.size>10*1024*1024)throw new Error('CSV file exceeds 10 MB');
+  const rows=parseCustomerCSV(await file.text());if(!rows.length)throw new Error('CSV contains no customer rows');
+  const missing=csvHeaders.filter(h=>!(h in rows[0]));if(missing.length)throw new Error('Missing columns: '+missing.join(', '));
+  const results=[];csvFile.disabled=true;body.innerHTML='';document.getElementById('queueTable').hidden=true;
+  for(let i=0;i<Math.min(rows.length,500);i++){
+   subtitle.textContent=`Real XGBoost + TreeSHAP: ${i+1}/${Math.min(rows.length,500)}. This can take several minutes.`;
+   results.push({row:rows[i],result:await predictPayload(rows[i])});
+  }
+  results.sort((a,b)=>b.result.probability-a.result.probability);
+  results.forEach(({row,result})=>{const tr=document.createElement('tr');[result.customerId,row.tenure+' mo',Number(row.MonthlyCharges).toFixed(2),(result.probability*100).toFixed(1)+'%',result.riskBand].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});body.appendChild(tr);});
+  document.getElementById('rowCount').textContent=results.length+' ROWS';subtitle.textContent=file.name+' · Real XGBoost + TreeSHAP';document.getElementById('emptyQueue').hidden=true;document.getElementById('queueTable').hidden=false;
+ }catch(error){subtitle.textContent=error.message;document.getElementById('emptyQueue').hidden=false;}finally{csvFile.disabled=false;}
+});
+</script><script>
+// Read actual saved evaluation. Never substitute a hard-coded accuracy.
+let performanceLoading = false;
+function performanceText(selector, value) {
+  document.querySelectorAll(selector).forEach(node => { node.textContent = value; });
+}
+async function loadModelPerformance() {
+  if (performanceLoading) return;
+  performanceLoading = true;
+  const buttons = [...document.querySelectorAll('[data-refresh-performance]')];
+  buttons.forEach(button => { button.disabled = true; });
+  performanceText('[data-model-performance-state]', 'Loading backend evaluation…');
+  try {
+    const response = await fetch('/api/model-performance', { cache: 'no-store', headers: { Accept: 'application/json' } });
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) throw new Error('Metrics API did not return JSON. Run the updated Node server and Python API.');
+    const data = await response.json();
+    if (!response.ok || data.available !== true) throw new Error(data.message || data.error || 'Model evaluation is unavailable.');
+    const accuracy = data.metrics?.accuracy;
+    const testCount = data.split?.test;
+    if (typeof accuracy !== 'number' || !Number.isFinite(accuracy) || accuracy < 0 || accuracy > 1) throw new Error('Valid accuracy is missing from the backend response.');
+    if (!Number.isInteger(testCount) || testCount < 1) throw new Error('Test-set count is missing from the backend response.');
+    performanceText('[data-model-accuracy]', (accuracy * 100).toFixed(2) + '%');
+    performanceText('[data-model-test-count]', 'Evaluated on ' + testCount.toLocaleString('en-US') + ' held-out test customers');
+    for (const key of ['precision', 'recall', 'f1', 'roc_auc']) {
+      const value = data.metrics?.[key];
+      document.querySelectorAll(`[data-model-metric=\"${key}\"]`).forEach(node => node.textContent = typeof value === 'number' ? (value * 100).toFixed(2) + '%' : 'N/A');
+    }
+    const mcc = data.metrics?.mcc;
+    document.querySelectorAll('[data-model-metric=\"mcc\"]').forEach(node => node.textContent = typeof mcc === 'number' ? mcc.toFixed(4) : 'N/A');
+    document.querySelectorAll('[data-model-threshold]').forEach(node => node.textContent = typeof data.selected_threshold === 'number' ? (data.selected_threshold * 100).toFixed(1) + '%' : 'N/A');
+    performanceText('[data-model-performance-state]', 'Saved test evaluation loaded. ' + (data.inference_available ? 'Live XGBoost + TreeSHAP ready.' : 'Live inference unavailable; saved accuracy is still valid.'));
+    document.querySelectorAll('[data-model-performance-state]').forEach(node => node.classList.remove('error'));
+  } catch (error) {
+    performanceText('[data-model-accuracy]', 'N/A');
+    performanceText('[data-model-test-count]', 'Test evaluation could not be loaded.');
+    document.querySelectorAll('[data-model-metric]').forEach(node => node.textContent = 'N/A');
+    document.querySelectorAll('[data-model-threshold]').forEach(node => node.textContent = 'N/A');
+    performanceText('[data-model-performance-state]', error.message || 'Backend connection failed.');
+    document.querySelectorAll('[data-model-performance-state]').forEach(node => node.classList.add('error'));
+  } finally {
+    performanceLoading = false;
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
+document.querySelectorAll('[data-refresh-performance]').forEach(button => button.addEventListener('click', loadModelPerformance));
+if (currentUser()) loadModelPerformance();
+</script><script>
+if(currentUser())fetch('/api/health',{cache:'no-store'}).then(async r=>{const data=await r.json();document.getElementById('apiConnectionState').textContent=data.engine_mode==='xgboost_treeshap'?'● XGBoost + TreeSHAP ready':'● Inference unavailable';}).catch(()=>{document.getElementById('apiConnectionState').textContent='● API offline';});
+</script><script>
+(function renderDatasetChurnRates(){
+  const host=document.getElementById('churnRateCharts');
+  if(!host)return;
+  const NS='http://www.w3.org/2000/svg';
+  const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function chartSvg(chart){
+    const W=520,H=320,left=58,right=14,top=22,bottom=94;
+    const plotW=W-left-right,plotH=180,baseY=top+plotH;
+    const maxRate=Math.max(...chart.groups.map(g=>g.rate*100));
+    const yMax=Math.min(100,Math.max(20,Math.ceil(maxRate/10)*10));
+    const step=yMax<=50?10:20;
+    let svg=`<svg class="churnRateSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(chart.title)} bar chart. Churn rate is the percent of customers in each group whose label is Churn Yes."><title>${esc(chart.title)}</title><desc>Bars show actual churn percentages by segment. Sample counts are shown below each category.</desc>`;
+    for(let tick=0;tick<=yMax;tick+=step){
+      const y=baseY-(tick/yMax)*plotH;
+      svg+=`<line x1="${left}" y1="${y}" x2="${left+plotW}" y2="${y}" stroke="#e4e9f1" stroke-width="1"/>`;
+      svg+=`<text x="${left-9}" y="${y+4}" text-anchor="end" fill="#71809b" font-size="10">${tick}%</text>`;
+    }
+    svg+=`<line x1="${left}" y1="${top}" x2="${left}" y2="${baseY}" stroke="#8793a8" stroke-width="1"/><line x1="${left}" y1="${baseY}" x2="${left+plotW}" y2="${baseY}" stroke="#8793a8" stroke-width="1"/>`;
+    svg+=`<text transform="translate(15 ${top+plotH/2}) rotate(-90)" text-anchor="middle" fill="#586780" font-size="10" font-weight="600">Churn rate (%)</text>`;
+    const slot=plotW/chart.groups.length,barW=Math.min(58,slot*.48);
+    chart.groups.forEach((g,i)=>{
+      const cx=left+slot*(i+.5),rate=g.rate*100,y=baseY-(rate/yMax)*plotH,h=baseY-y;
+      const labelLines=String(g.display).split('\n');
+      svg+=`<rect x="${cx-barW/2}" y="${y}" width="${barW}" height="${h}" fill="${chart.color}" stroke="#25304a" stroke-opacity=".28" stroke-width="1" rx="2"><title>${esc(g.label)}: ${rate.toFixed(2)}% churn (${g.churned} of ${g.customers} customers)</title></rect>`;
+      svg+=`<text x="${cx}" y="${Math.max(top+12,y-7)}" text-anchor="middle" fill="#26324a" font-size="11" font-weight="800">${rate.toFixed(1)}%</text>`;
+      labelLines.forEach((line,j)=>{svg+=`<text x="${cx}" y="${baseY+18+j*12}" text-anchor="middle" fill="#35435e" font-size="10">${esc(line)}</text>`;});
+      svg+=`<text x="${cx}" y="${baseY+48}" text-anchor="middle" fill="#8290a7" font-size="9">n=${g.customers.toLocaleString()}</text>`;
+    });
+    svg+=`<text x="${left+plotW/2}" y="${H-12}" text-anchor="middle" fill="#71809b" font-size="9">Customers in segment (n)</text></svg>`;
+    return svg;
+  }
+  fetch('/churn-breakdown.json',{cache:'no-store'}).then(response=>{
+    if(!response.ok)throw new Error('Could not load churn-breakdown.json');
+    return response.json();
+  }).then(data=>{
+    if(!Array.isArray(data.charts)||data.charts.length!==4)throw new Error('Expected four segment charts');
+    document.getElementById('churnDatasetBadge').textContent=`IBM TELCO · ${Number(data.customers).toLocaleString()} CUSTOMERS`;
+    host.innerHTML=data.charts.map(chart=>`<article class="churnChartCard"><h4>${esc(chart.title)}</h4><p class="chartSub">Within-group percentage of customers who churned</p>${chartSvg(chart)}</article>`).join('');
+    document.getElementById('churnChartNote').textContent=`Source: original IBM Telco CSV (${Number(data.customers).toLocaleString()} customers; ${Number(data.churned_customers).toLocaleString()} churned). ${data.measure}. Tenure groups are non-overlapping: 0–12, 13–24, 25–48, and 49–72 months. These are descriptive segment rates—not SHAP importance scores or causal effects.`;
+  }).catch(error=>{host.innerHTML=`<p class="churnChartError">Chart data unavailable: ${esc(error.message)}. Keep public/churn-breakdown.json next to this page.</p>`;});
+})();
+
+
+
+</script>
+<script id="deepxai-shap-script">
+
+(() => {
+  const byId = id => document.getElementById(id);
+  const esc = value => String(value ?? "?").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[ch]);
+
+  const number = value => {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+  };
+
+  async function getJSON(url) {
+    const response = await fetch(url, { headers: { "Accept": "application/json" } });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+    return data;
+  }
+
+  async function loadGlobalSHAP() {
+    const state = byId("globalShapState");
+    const host = byId("globalShapBars");
+    if (!state || !host) return;
+
+    try {
+      const data = await getJSON("/api/churnnet/global-shap");
+      if (!data.available || !Array.isArray(data.features)) {
+        throw new Error("Global SHAP data is unavailable.");
+      }
+
+      const features = data.features.slice()
+        .sort((a, b) => number(b.mean_absolute_shap) - number(a.mean_absolute_shap))
+        .slice(0, 10);
+
+      if (!features.length) throw new Error("No feature importance records were returned.");
+
+      const max = Math.max(...features.map(item => number(item.mean_absolute_shap)), 0.000001);
+
+      host.innerHTML = features.map(item => {
+        const value = number(item.mean_absolute_shap);
+        const width = Math.max(0, Math.min(100, value / max * 100));
+        return `
+          <div class="shapBarRow">
+            <span>${esc(item.feature)}</span>
+            <div class="shapBarTrack" role="img" aria-label="${esc(item.feature)} importance">
+              <div class="shapBarFill" style="width:${width.toFixed(2)}%"></div>
+            </div>
+            <span class="shapBarValue">${value.toFixed(5)}</span>
+          </div>`;
+      }).join("");
+
+      state.textContent = `Loaded ${features.length} of ${data.features.length} features ? ${esc(data.sample_count)} customers ? ${esc(data.explainer)}`;
+    } catch (error) {
+      state.textContent = "";
+      host.innerHTML = `<p class="shapError">${esc(error.message)}</p>`;
+    }
+  }
+
+  function label(value) {
+    return Number(value) === 1 ? "Yes" : Number(value) === 0 ? "No" : "Unknown";
+  }
+
+  async function explainCustomer(event) {
+    event.preventDefault();
+
+    const input = byId("customerShapId");
+    const state = byId("customerShapState");
+    const host = byId("customerShapResult");
+    const button = byId("customerShapButton");
+    if (!input || !state || !host || !button) return;
+
+    const customerId = input.value.trim();
+    if (!customerId) {
+      state.textContent = "Enter a customer ID.";
+      return;
+    }
+
+    button.disabled = true;
+    state.textContent = "Loading customer explanation?";
+    host.innerHTML = "";
+
+    try {
+      const data = await getJSON(
+        `/api/churnnet/customer-shap?customer_id=${encodeURIComponent(customerId)}`
+      );
+
+      const customer = data.customer;
+      if (!data.available || !customer) throw new Error("Customer explanation is unavailable.");
+
+      const actual = label(customer.actual);
+      const predicted = label(customer.predicted);
+      const probability = number(customer.probability);
+      const mismatch = Number(customer.actual) !== Number(customer.predicted);
+
+      const contributions = Object.keys(customer)
+        .filter(key => key.startsWith("SHAP_"))
+        .map(key => ({
+          feature: key.slice(5),
+          shap: number(customer[key]),
+          raw: customer[key.slice(5)]
+        }))
+        .sort((a, b) => Math.abs(b.shap) - Math.abs(a.shap));
+
+      const max = Math.max(...contributions.map(item => Math.abs(item.shap)), 0.000001);
+
+      const contributionHTML = contributions.map(item => {
+        const positive = item.shap >= 0;
+        const width = Math.max(0, Math.min(100, Math.abs(item.shap) / max * 100));
+        return `
+          <div class="shapContribution">
+            <span>${esc(item.feature)}<br><small>${esc(item.raw)}</small></span>
+            <div class="shapContributionTrack">
+              <div class="shapContributionFill ${positive ? "shapPositive" : "shapNegative"}"
+                   style="width:${width.toFixed(2)}%"></div>
+            </div>
+            <span class="shapBarValue">${positive ? "+" : ""}${item.shap.toFixed(5)}</span>
+          </div>`;
+      }).join("");
+
+      state.textContent = "Customer explanation loaded successfully.";
+
+      host.innerHTML = `
+        <h4>Customer: ${esc(customer.customerID)}</h4>
+        <div class="shapResultGrid">
+          <div class="shapStat"><small>Actual churn</small><b>${actual}</b></div>
+          <div class="shapStat"><small>Predicted churn</small><b>${predicted}</b></div>
+          <div class="shapStat"><small>Predicted probability</small><b>${(probability * 100).toFixed(2)}%</b></div>
+        </div>
+        ${mismatch ? `<p class="shapError">Prediction differs from the actual test-set label. This is a ${Number(customer.actual) === 0 ? "false positive" : "false negative"}.</p>` : ""}
+        <h4>Individual feature contributions</h4>
+        <p class="shapMuted">Sorted by absolute SHAP value. Positive values push model output higher; negative values push it lower. Raw feature values are shown below each feature name.</p>
+        ${contributionHTML}
+        <p class="shapMuted" style="margin-top:12px">${esc(data.explanation_method)} ? ${esc(data.explanation_unit)}</p>
+      `;
+    } catch (error) {
+      state.textContent = "";
+      host.innerHTML = `<p class="shapError">${esc(error.message)}</p>`;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  const form = byId("customerShapForm");
+  if (form) form.addEventListener("submit", explainCustomer);
+
+  loadGlobalSHAP();
+})();
+
+</script></body></html>

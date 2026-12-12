@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv-*/
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Backup HTML files
+public/retention-flow-before-*.html
+
+# Temporary files
+*.log
+.DS_Store
+# Project backup folders
+ChurnXAI-backup-*/
+backup_before_dnn_integration/
+# Customer-level prediction outputs
+ml_backend/comparison_runs/**/test_predictions.csv
+# Dataset containing customer identifiers
+ml_backend/data/exl.csv
+# All Python virtual environments
+**/.venv*/
+**/venv/
+
+# Customer-level and SHAP outputs
+ml_backend/comparison_runs/**/test_predictions.csv
+ml_backend/comparison_runs/**/individual_customer_explanations*.csv
